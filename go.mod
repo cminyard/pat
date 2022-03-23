@@ -4,6 +4,8 @@ go 1.26.0
 
 tool golang.org/x/vuln/cmd/govulncheck
 
+replace github.com/la5nta/wl2k-go => ../wl2k-go
+
 require (
 	github.com/adhocore/gronx v1.20.5
 	github.com/adrg/xdg v0.5.3
@@ -31,6 +33,7 @@ require (
 	github.com/albenik/go-serial/v2 v2.6.1 // indirect
 	github.com/aymerick/douceur v0.2.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
+	github.com/cminyard/go/gensio v0.5.0 // indirect
 	github.com/creack/goselect v0.1.3 // indirect
 	github.com/gorilla/css v1.0.1 // indirect
 	github.com/howeyc/crc16 v0.0.0-20171223171357-2b2a61e366a6 // indirect
