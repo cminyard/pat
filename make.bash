@@ -63,11 +63,11 @@ else
 	fi
 fi
 
-GENSIOVERSION="3.0.2"
+GENSIOVERSION="3.0.3"
 GENSIODIST="gensio-${GENSIOVERSION}"
 GENSIODIST_BASEURL="https://sourceforge.net/projects/ser2net/files/ser2net"
 GENSIODIST_URL="${GENSIODIST_BASEURL}/${GENSIODIST}.tar.gz"
-GENSIODIST_PATCHES=""
+GENSIODIST_PATCHES="gensio-3.0.3-fix-static-soapy.patch"
 function install_gensio {
 	mkdir -p .build && cd .build
 	if [ ! -f "${GENSIODIST}" ]; then
@@ -76,7 +76,7 @@ function install_gensio {
 		cd "${GENSIODIST}"
 		for i in ${GENSIODIST_PATCHES}; do
 		    echo "Applying patch $i"
-		    curl -LSsf "${GENSIODIST_BASEURL}/$i" | patch -p1
+		    cat ../../$i | patch -p1
 		done
 	else
 		cd "${GENSIODIST}"
@@ -97,7 +97,7 @@ else
 	bdir=`pwd`
 	case $OS in
         linux)
-		EXTRALIBS="-lasound -ludev"
+		EXTRALIBS="-lSoapySDR -lasound -ludev"
 		;;
 	darwin)
 		EXTRA_CXXFLAGS="-std=gnu++11"
