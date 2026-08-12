@@ -467,7 +467,7 @@ dlopen.
 Every time you want to use this, do the setarch+chroot command and such:
 
 ```
-  sudo setarch i686 chroot chroot/debian386-arm32-stretch
+  sudo setarch i686 chroot chroot/debian-386-stretch
   su - cminyard
   exec bash
 ```
