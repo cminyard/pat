@@ -101,7 +101,7 @@ else
 		;;
 	darwin)
 		EXTRA_CXXFLAGS="-std=gnu++11"
-		EXTRALIBS="-L /opt/homebrew/lib -lportaudio"
+		EXTRALIBS="-L /opt/homebrew/lib -lportaudio -lSoapySDR"
 		;;
 	*)
 		;;
