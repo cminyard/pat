@@ -63,11 +63,11 @@ else
 	fi
 fi
 
-GENSIOVERSION="3.0.3"
+GENSIOVERSION="3.0.4"
 GENSIODIST="gensio-${GENSIOVERSION}"
 GENSIODIST_BASEURL="https://sourceforge.net/projects/ser2net/files/ser2net"
 GENSIODIST_URL="${GENSIODIST_BASEURL}/${GENSIODIST}.tar.gz"
-GENSIODIST_PATCHES="gensio-3.0.3-fix-static-soapy.patch"
+GENSIODIST_PATCHES=""
 function install_gensio {
 	mkdir -p .build && cd .build
 	if [ ! -f "${GENSIODIST}" ]; then
