@@ -1,0 +1,49 @@
+#!/bin/bash -e
+
+
+if [ `uname -m` == "x86_64" ]; then
+	docker build \
+	  --build-arg arch=amd64 \
+	  --build-arg gosrc=https://go.dev/dl/go1.27.4.linux-amd64.tar.gz \
+	  -t pat-build-amd64 .
+
+	docker run --name=pat-build-amd64 pat-build-amd64
+	docker cp pat-build-amd64:/home/node/pat/pat pat-x86_64
+	docker rm pat-build-amd64
+	docker image rm pat-build-amd64
+
+	docker build --platform linux/386 \
+	  --build-arg arch=i386 \
+	  --build-arg gosrc=https://go.dev/dl/go1.27.4.linux-386.tar.gz
+	   -t pat-build-i386 .
+
+	docker run --platform linux/386 --name=pat-build-i386 pat-build-i386
+	docker cp pat-build-i386:/home/node/pat/pat pat-i386
+	docker rm pat-build-i386
+	docker image rm pat-build-i386
+elif [ `uname -m` == "aarch64" ]; then
+	docker build \
+	  --build-arg arch=arm64v8 \
+	  --build-arg gosrc=https://go.dev/dl/go1.27.4.linux-arm64.tar.gz \
+	  -t pat-build-arm64 .
+
+	docker run --name=pat-build-arm64 pat-build-arm64
+	docker cp pat-build-arm64:/home/node/pat/pat pat-arm64
+	docker rm pat-build-arm64
+	docker image rm pat-build-arm64
+
+	docker build --platform linux/arm/v7 \
+	  --build-arg arch=arm32v7 \
+	  --build-arg gosrc=https://go.dev/dl/go1.27.4.linux-armv6l.tar.gz \
+	   -t pat-build-arm .
+
+	docker run --platform linux/arm/v7 --name=pat-build-arm pat-build-arm
+	docker cp pat-build-arm:/home/node/pat/pat pat-arm
+	docker rm pat-build-arm
+	docker image rm pat-build-arm
+else
+	echo "Unknown architecture `uname -m`"
+fi
+
+# Remove the cache
+#docker builder orune
